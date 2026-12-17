@@ -63,3 +63,58 @@ That's why we use temp
 
     return 0;
 }
+
+Decrease
+Suppose realloc() returns NULL.
+
+Then:
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int n = 5;
+    int newSize;
+
+    int *ptr = malloc(n * sizeof(int));
+
+    if(ptr == NULL)
+        return 1;
+
+    printf("Enter 5 elements: ");
+
+    for(int i = 0; i < n; i++)
+        scanf("%d", &ptr[i]);
+
+    printf("Enter new smaller size: ");
+    scanf("%d", &newSize);
+
+    if(newSize < 1 || newSize > n)
+    {
+        printf("Invalid size");
+        free(ptr);
+        return 1;
+    }
+
+    int *temp = realloc(ptr, newSize * sizeof(int));
+
+    if(temp == NULL)
+    {
+        printf("Resizing failed");
+        free(ptr);
+        return 1;
+    }
+
+    ptr = temp;
+
+    printf("Resized array: ");
+
+    for(int i = 0; i < newSize; i++)
+        printf("%d ", ptr[i]);
+
+    free(ptr);
+
+    return 0;
+}
+
