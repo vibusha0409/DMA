@@ -34,6 +34,18 @@ int main()
     }
 
     ptr = temp;
+Suppose realloc() returns NULL.
+
+Then:
+ptr = realloc(ptr, 5 * sizeof(int));
+
+
+makes ptr become NULL!
+
+You lose the original pointer and can no longer access or free that original memory block.
+That's why we use temp
+
+
 
     printf("Enter 2 more elements: ");
     for(int i = n; i < newSize; i++)
